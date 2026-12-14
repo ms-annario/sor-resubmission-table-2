@@ -1,0 +1,81 @@
+/* Crisp tabular numerals for financial alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scrollbar for wide comparison tables */
+.table-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 9999px;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth heat-cell transitions */
+.heat-cell {
+  height: 1px;
+  transition: background-color 200ms ease, box-shadow 160ms ease;
+}
+
+/* Sticky left columns */
+.sticky-col-sn {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+}
+.sticky-col-cap {
+  position: sticky;
+  left: 56px;
+  z-index: 20;
+  box-shadow: 4px 0 10px -4px rgba(15, 23, 42, 0.08);
+}
+thead .sticky-col-sn,
+thead .sticky-col-cap {
+  z-index: 30;
+}
+tfoot .sticky-col-sn,
+tfoot .sticky-col-cap {
+  z-index: 30;
+}
+
+/* Sticky table footer */
+.sticky-footer td,
+.sticky-footer th {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  box-shadow: 0 -2px 8px -2px rgba(15, 23, 42, 0.06);
+}
+.sticky-footer .sticky-col-sn,
+.sticky-footer .sticky-col-cap {
+  z-index: 35;
+}
+
+/* Column close animation (switching back to Latest view) */
+@keyframes colClose {
+  0%   { opacity: 1; transform: scaleX(1) translateX(0); }
+  100% { opacity: 0; transform: scaleX(0.35) translateX(14px); }
+}
+.c5-col-closing {
+  transform-origin: right center;
+  animation: colClose 190ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+/* Popover entrance animation */
+@keyframes modalIn {
+  0%   { opacity: 0; transform: scale(0.95) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.c5-modal-panel {
+  animation: modalIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
